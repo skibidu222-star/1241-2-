@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>The Coffin of Andy and Leyley — DLC Engine</title>
+  <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+  <div id="viewport">
+    <div id="game-stage">
+      <canvas id="game-canvas" width="1296" height="720"></canvas>
+
+      <div id="room-label"></div>
+      <div id="objective-hud" class="hidden"></div>
+      <div id="action-hint" hidden></div>
+      <div id="debug-hud" class="hidden"></div>
+
+      <div id="cutscene-layer" class="hidden">
+        <img id="cutscene-image" class="hidden" alt="">
+      </div>
+
+      <div id="dialogue-layer" class="hidden">
+        <img id="face-left" class="hidden" alt="">
+        <img id="face-right" class="hidden" alt="">
+        <div id="dialogue-choices" class="hidden"></div>
+        <div id="dialogue-box">
+          <div id="dialogue-speaker"></div>
+          <div id="dialogue-text"></div>
+          <div id="dialogue-arrow" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="title-screen">
+        <div class="title-chains"></div>
+        <div class="title-coffin">
+          <div class="title-coffin-window">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="title-logo">
+          <h1>The Coffin of<br>Andy and Leyley</h1>
+          <div class="subtitle">DLC Architecture</div>
+        </div>
+        <img id="title-char-left" alt="">
+        <img id="title-char-right" alt="">
+        <div class="title-vignette"></div>
+        <canvas id="title-particles" width="1296" height="720"></canvas>
+        <div id="title-menu-box" class="rpg-window">
+          <div id="title-menu-list"></div>
+        </div>
+      </div>
+
+      <div id="save-screen" class="hidden">
+        <div id="save-header-box" class="rpg-window">
+          <span id="save-header-text">Load which file?</span>
+          <button id="save-back-btn" class="action-btn" type="button">Back</button>
+        </div>
+        <div id="save-list-box" class="rpg-window">
+          <div id="save-slot-list"></div>
+        </div>
+      </div>
+
+      <div id="pause-screen" class="modal-screen hidden">
+        <div class="modal-panel rpg-window">
+          <h2>Меню</h2>
+          <div id="pause-menu-list"></div>
+        </div>
+      </div>
+
+      <div id="inventory-screen" class="modal-screen hidden">
+        <div class="modal-panel rpg-window">
+          <header><div><small>ГЛАВА I　 /　 ПЕРВАЯ НОЧЬ</small><h2>Инвентарь</h2></div><span id="bag-count"></span></header>
+          <div id="inventory-list"></div>
+          <button id="inventory-back-btn" class="action-btn" type="button">Tab / Esc　 Закрыть</button>
+        </div>
+      </div>
+
+      <div id="options-screen" class="modal-screen hidden">
+        <div class="modal-panel rpg-window">
+          <h2>Options</h2>
+          <div class="option-row">
+            <label for="opt-bgm">Music / Ambient</label>
+            <div>
+              <input id="opt-bgm" type="range" min="0" max="100" value="40">
+              <span id="opt-bgm-val">40%</span>
+            </div>
+          </div>
+          <div class="option-row">
+            <label for="opt-volume">SFX Volume</label>
+            <div>
+              <input id="opt-volume" type="range" min="0" max="100" value="55">
+              <span id="opt-volume-val">55%</span>
+            </div>
+          </div>
+          <div class="option-row">
+            <label for="opt-textspeed">Text Speed</label>
+            <div>
+              <input id="opt-textspeed" type="range" min="10" max="80" value="28">
+              <span id="opt-textspeed-val">28</span>
+            </div>
+          </div>
+          <div class="option-row">
+            <label for="opt-mobile">Мобильное управление (Стик)</label>
+            <input id="opt-mobile" type="checkbox">
+          </div>
+          <div class="option-row">
+            <label for="opt-debug">Debug Hitboxes (F2)</label>
+            <input id="opt-debug" type="checkbox">
+          </div>
+          <button id="opt-fullscreen" class="action-btn" type="button">Toggle Fullscreen</button>
+          <button id="options-back-btn" class="action-btn" type="button">Back</button>
+        </div>
+      </div>
+
+      <div id="credits-screen" class="modal-screen hidden">
+        <div class="modal-panel rpg-window">
+          <h2>Credits</h2>
+          <div class="credits-body">
+            TCOAAL Fan DLC Architecture<br>
+            Controls: WASD / Arrows — Move | Shift — Run<br>
+            E / Z / Enter — Interact | Tab — Inventory<br>
+            Esc / X — Menu | F2 — Map Collision Editor
+          </div>
+          <button id="credits-back-btn" class="action-btn" type="button">Back</button>
+        </div>
+      </div>
+
+      <div id="ending-screen" class="modal-screen hidden">
+        <div class="modal-panel rpg-window ending-panel">
+          <h2 id="ending-title">Конец Главы 1</h2>
+          <div id="ending-subtitle" class="credits-body">Продолжение следует...</div>
+          <button id="ending-title-btn" class="action-btn" type="button">В главное меню</button>
+        </div>
+      </div>
+
+      <div id="fade-overlay"></div>
+
+      <div id="loading-screen">
+        <img src="assets/System/loading.png" alt="Loading">
+      </div>
+    </div>
+  </div>
+
+  <script src="config/system.js?v=11"></script>
+  <script src="config/audio.js?v=11"></script>
+  <script src="config/faces.js?v=11"></script>
+  <script src="config/characters.js?v=11"></script>
+  <script src="config/maps.js?v=11"></script>
+  <script src="config/dialogues.js?v=11"></script>
+  <script src="config/first-night.js?v=11"></script>
+  <script src="config/cutscenes.js?v=11"></script>
+  <script src="config/chapter.js?v=11"></script>
+  <script src="config/nightmare.js?v=11"></script>
+  <script src="config/walks.js?v=11"></script>
+  <script src="js/audio.js?v=11"></script>
+  <script src="js/assets.js?v=11"></script>
+  <script src="js/save.js?v=11"></script>
+  <script src="js/dialogue.js?v=11"></script>
+  <script src="js/cutscene.js?v=11"></script>
+  <script src="js/house.js?v=11"></script>
+  <script src="js/world.js?v=11"></script>
+  <script src="js/ui.js?v=11"></script>
+  <script src="js/journal.js?v=11"></script>
+  <script src="js/mobile.js?v=11"></script>
+  <script src="js/main.js?v=11"></script>
+</body>
+</html>
